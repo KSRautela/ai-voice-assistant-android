@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E"
+    android:padding="24dp">
+
+    <!-- Top Section: Contact Info -->
+    <LinearLayout
+        android:id="@+id/topSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="80dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/ivContactAvatar"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@android:drawable/ic_menu_call"
+            android:contentDescription="Contact"
+            android:tint="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/tvContactName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Contact Name"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="20dp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/tvPhoneNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="+1 234 567 8900"
+            android:textSize="16sp"
+            android:textColor="#AAAAAA"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:id="@+id/tvCallStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Calling..."
+            android:textSize="18sp"
+            android:textColor="#4CAF50"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:id="@+id/tvCallDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="28sp"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="8dp"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+
+    <!-- Bottom Section: Buttons -->
+    <LinearLayout
+        android:id="@+id/bottomSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="40dp"
+        android:orientation="vertical">
+
+        <!-- Control Buttons Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="20dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSpeaker"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:text="Speaker"
+                android:textSize="16sp"
+                android:textColor="@android:color/white"
+                android:layout_marginEnd="10dp"
+                app:icon="@android:drawable/ic_lock_silent_mode"
+                app:iconGravity="top"
+                app:iconSize="36dp"
+                app:iconTint="@android:color/white"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMute"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_weight="1"
+                android:text="Mute"
+                android:textSize="16sp"
+                android:textColor="@android:color/white"
+                android:layout_marginStart="10dp"
+                app:icon="@android:drawable/ic_btn_speak_now"
+                app:iconGravity="top"
+                app:iconSize="36dp"
+                app:iconTint="@android:color/white"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+
+        <!-- AI Assistant Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAIAssistant"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🤖 Enable AI Assistant"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"
+            style="@style/Widget.Material3.Button.TonalButton" />
+
+        <!-- Listen Button (only visible when AI is active) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnListen"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🎤 Start Listening"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!-- Test AI Button (only visible when AI is active) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTestAI"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🗣️ Test AI Voice"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            style="@style/Widget.Material3.Button.TonalButton" />
+
+        <!-- Manual Input Button (only visible when AI is active) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnManualInput"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="⌨️ Type Message for AI"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone"
+            style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        <!-- End Call Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEndCall"
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:text="End Call"
+            android:textSize="20sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#F44336"
+            app:icon="@android:drawable/ic_menu_close_clear_cancel"
+            app:iconSize="32dp"
+            app:iconTint="@android:color/white" />
+
+    </LinearLayout>
+
+    <!-- Hidden keypad button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnKeypad"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+</RelativeLayout>
